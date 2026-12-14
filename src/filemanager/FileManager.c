@@ -207,7 +207,7 @@ void LoadSurvivorPerks()
     int i = 0;
     while (fgets(survivorPerksFile, MAX_LINES_CHARACTERS, file))
     {
-        strcpy_s(perks.survivorPerks[i], MAX_LINES_CHARACTERS, survivorPerksFile);
+        strcpy(perks.survivorPerks[i], survivorPerksFile);
         i++;
     }
 
@@ -238,7 +238,7 @@ void LoadKillerPerks()
     int i = 0;
     while (fgets(killerPerksFile, MAX_LINES_CHARACTERS, file))
     {
-        strcpy_s(perks.killerPerks[i], MAX_LINES_CHARACTERS, killerPerksFile);
+        strcpy(perks.killerPerks[i], killerPerksFile);
         i++;
     }
 
@@ -292,8 +292,8 @@ void LoadMaps()
         char* before = strtok(mapsFile, ":");
         char* after = strtok(NULL, ":");
 
-        strcpy_s(maps.mapsId[i], MAX_LINES_CHARACTERS, before);
-        strcpy_s(maps.mapsName[i], MAX_LINES_CHARACTERS, after);
+        strcpy(maps.mapsId[i], before);
+        strcpy(maps.mapsName[i], after);
         i++;
     }
 
