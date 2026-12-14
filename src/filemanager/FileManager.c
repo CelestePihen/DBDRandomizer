@@ -50,10 +50,8 @@ void LoadSurvivors()
 */
 Texture2D GetSurvivorImage(const char* survivorId)
 {
-    char* srcImg = "";
-    strcpy(srcImg, ASSETS_PATH "images/survivors/");
-    strcat(srcImg, survivorId);
-    strcat(srcImg, ".png");
+    char srcImg[256];
+    snprintf(srcImg, sizeof(srcImg), "%simages/survivors/%s.png", ASSETS_PATH, killerId);
 
     Image img = LoadImage(srcImg);
     ImageResize(&img, img.width / 5, img.height / 5);
@@ -125,10 +123,8 @@ void LoadKillers()
 */
 Texture2D GetKillerImage(const char* killerId)
 {
-    char* srcImg = "";
-    strcpy(srcImg, ASSETS_PATH"images/killers/");
-    strcat(srcImg, killerId);
-    strcat(srcImg, ".png");
+    char srcImg[256];
+    snprintf(srcImg, sizeof(srcImg), "%simages/killers/%s.png", ASSETS_PATH, killerId);
 
     Image img = LoadImage(srcImg);
     ImageResize(&img, img.width / 5, img.height / 5);
