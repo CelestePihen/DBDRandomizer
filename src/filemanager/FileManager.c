@@ -34,8 +34,8 @@ void LoadSurvivors()
         char* before = strtok(survivorsFile, ":");
         char* after = strtok(NULL, ":");
 
-        strcpy_s(characters.survivorsId[i], MAX_LINES_CHARACTERS, before);
-        strcpy_s(characters.survivorsName[i], MAX_LINES_CHARACTERS, after);
+        strcpy(characters.survivorsId[i], before);
+        strcpy(characters.survivorsName[i], after);
         i++;
     }
 
@@ -51,7 +51,7 @@ void LoadSurvivors()
 Texture2D GetSurvivorImage(const char* survivorId)
 {
     char srcImg[256];
-    snprintf(srcImg, sizeof(srcImg), "%simages/survivors/%s.png", ASSETS_PATH, killerId);
+    snprintf(srcImg, sizeof(srcImg), "%simages/survivors/%s.png", ASSETS_PATH, survivorId);
 
     Image img = LoadImage(srcImg);
     ImageResize(&img, img.width / 5, img.height / 5);
@@ -107,8 +107,8 @@ void LoadKillers()
         char* before = strtok(killersFile, ":");
         char* after = strtok(NULL, ":");
 
-        strcpy_s(characters.killersId[i], MAX_LINES_CHARACTERS, before);
-        strcpy_s(characters.killersName[i], MAX_LINES_CHARACTERS, after);
+        strcpy(characters.killersId[i], before);
+        strcpy(characters.killersName[i], after);
         i++;
     }
 
@@ -309,9 +309,7 @@ void LoadMaps()
 Texture2D GetMapImage(const char* mapId)
 {
     char srcImg[500];
-    strcpy(srcImg, ASSETS_PATH "images/maps/");
-    strcat(srcImg, mapId);
-    strcat(srcImg, ".png");
+    snprintf(srcImg, sizeof(srcImg), "%simages/maps/%s.png", ASSETS_PATH, mapId);
 
     Image img = LoadImage(srcImg);
     ImageResize(&img, img.width / 5, img.height / 5);
@@ -329,29 +327,10 @@ Texture2D GetMapImage(const char* mapId)
 */
 char* GetMapName(const char* mapId)
 {
-    int i = 0;
-    while (strcmp(mapId, maps.mapsId[i]) != 0)
-        i++;
-
-    if (i == MAX_MAPS)
-        return "Error";
-
-    return maps.mapsName[i];
-}
-
-/*
-* Get the map's name with his id
-* @param mapId The id of the map
-* @return Return a string with the map's name
-*/
-char* GetMapName(const char* mapId)
-{
     for (int i = 0; i < MAX_MAPS; i++)
     {
-        if (strcmp(mapId, maps.mapsId[i]) != 0) 
-        {
+        if (strcmp(mapId, maps.mapsId[i]) == 0) 
             return maps.mapsName[i];
-        }
     }
 
     return "Error";
